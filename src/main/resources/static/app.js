@@ -28,6 +28,8 @@ const name = (p) => (p ? p.displayName : "");
 const access = (e) => `${e.systemName}: ${e.name}`;
 
 async function api(path, { method = "GET", body } = {}) {
+  // Loads still running after sign-out stop here instead of calling the API without credentials.
+  if (!state.auth) throw new Error("Not signed in.");
   const res = await fetch(path, {
     method,
     headers: { Authorization: `Basic ${state.auth}`, ...(body ? { "Content-Type": "application/json" } : {}) },
@@ -283,6 +285,7 @@ async function closeReview(c) {
 }
 
 async function download(path) {
+  if (!state.auth) return;
   const res = await fetch(path, { headers: { Authorization: `Basic ${state.auth}` } });
   if (!res.ok) return flash(`Download failed (${res.status}).`);
   const url = URL.createObjectURL(await res.blob());

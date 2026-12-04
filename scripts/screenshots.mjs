@@ -9,7 +9,12 @@ const errors = [];
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
-page.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
+// The browser logs every 4xx response. A 409 or 422 is the app correctly refusing a bad request,
+// which the walkthrough triggers on purpose; anything else (401, 404, 500, script errors) fails the check.
+const expected = /status of (409|422)/;
+page.on("console", (m) => {
+  if (m.type() === "error" && !expected.test(m.text())) errors.push(`console: ${m.text()}`);
+});
 
 async function shot(name, fullPage = true) {
   await page.waitForTimeout(400);
