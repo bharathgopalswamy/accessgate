@@ -1,0 +1,28 @@
+# One command to run AccessGate with its database: docker compose up --build
+# Then open http://localhost:8080 (demo password for every user: demo1234).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: accessgate
+      POSTGRES_USER: accessgate
+      POSTGRES_PASSWORD: accessgate
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U accessgate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/accessgate
+      DB_USER: accessgate
+      DB_PASSWORD: accessgate
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
