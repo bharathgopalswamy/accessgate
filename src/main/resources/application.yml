@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: accessgate
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/accessgate}
+    username: ${DB_USER:accessgate}
+    password: ${DB_PASSWORD:accessgate}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+accessgate:
+  zone: America/Halifax
+  expiry:
+    # Every night at 00:05. Set to "-" to switch the job off.
+    cron: "0 5 0 * * *"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AccessGate</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <span class="brand">AccessGate</span>
+      <div id="who" class="who" hidden>
+        <span id="who-name"></span>
+        <button id="sign-out" class="link-button" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Sign in -->
+    <section id="sign-in" class="panel narrow">
+      <h1>Sign in</h1>
+      <p class="muted">Demo company with fictional people. Every demo password is <code>demo1234</code>.</p>
+      <form id="sign-in-form">
+        <label>Username
+          <select id="username">
+            <option value="avery">avery: Claims Analyst (employee)</option>
+            <option value="jordan">jordan: Accounts Payable Clerk (employee)</option>
+            <option value="morgan">morgan: Operations Manager (manager, owns Reporting)</option>
+            <option value="sam">sam: Finance Systems Owner (owns Payments, HR)</option>
+            <option value="riley">riley: Claims Systems Lead (owns Claims)</option>
+            <option value="casey">casey: Internal Auditor</option>
+          </select>
+        </label>
+        <label>Password <input id="password" type="password" value="demo1234" autocomplete="current-password" /></label>
+        <button class="primary" type="submit">Sign in</button>
+        <p id="sign-in-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- App -->
+    <section id="app" hidden>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="access" aria-selected="true">My access</button>
+        <button role="tab" data-tab="request">Request access</button>
+        <button role="tab" data-tab="approvals">Approvals <span id="approvals-count" class="count"></span></button>
+        <button role="tab" data-tab="reviews">Reviews <span id="reviews-count" class="count"></span></button>
+        <button role="tab" data-tab="audit" id="audit-tab" hidden>Audit</button>
+      </nav>
+
+      <p id="flash" class="flash" role="status" hidden></p>
+
+      <div data-panel="access">
+        <h2>Access you have</h2>
+        <div id="grants"></div>
+        <h2>Your requests</h2>
+        <div id="my-requests"></div>
+      </div>
+
+      <div data-panel="request" hidden>
+        <h2>Request access</h2>
+        <form id="request-form" class="panel">
+          <label>Access
+            <select id="entitlement" required></select>
+          </label>
+          <p id="entitlement-help" class="muted small"></p>
+          <label>Business reason
+            <textarea id="justification" rows="3" maxlength="1000" placeholder="What you need it for, in a sentence or two"></textarea>
+          </label>
+          <label>End date <span class="muted small">(required for high-risk access, at most 90 days; otherwise optional, at most a year)</span>
+            <input id="end-date" type="date" />
+          </label>
+          <button class="primary" type="submit">Submit request</button>
+          <div id="request-error" class="error" role="alert"></div>
+        </form>
+      </div>
+
+      <div data-panel="approvals" hidden>
+        <h2>Waiting for your decision</h2>
+        <p class="muted">Requests from people you manage, and requests for systems you own.</p>
+        <div id="approvals"></div>
+      </div>
+
+      <div data-panel="reviews" hidden>
+        <h2>Access to review</h2>
+        <p class="muted">Confirm whether each person still needs this access. Anything marked remove is taken away when the review closes.</p>
+        <div id="review-items"></div>
+      </div>
+
+      <div data-panel="audit" hidden>
+        <h2>Access reviews</h2>
+        <form id="review-form" class="inline">
+          <input id="review-name" placeholder="For example: Q1 2027 access review" maxlength="100" />
+          <button type="submit">Start review</button>
+        </form>
+        <div id="campaigns"></div>
+
+        <h2>Reports</h2>
+        <p class="actions">
+          <button type="button" data-download="/api/reports/active-access.csv">Download active access (CSV)</button>
+          <button type="button" data-download="/api/reports/audit.csv">Download audit trail (CSV)</button>
+          <button type="button" id="expire-now">Remove expired access now</button>
+        </p>
+        <h3>Conflicting access held today</h3>
+        <div id="violations"></div>
+
+        <h2>Audit trail <span class="muted small">(latest 200 events)</span></h2>
+        <div id="audit"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot muted small">
+    AccessGate: a portfolio project with fictional demo data. <a href="/swagger-ui.html">API documentation</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
