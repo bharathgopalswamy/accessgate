@@ -63,7 +63,7 @@ await page.waitForSelector("#flash:not([hidden])");
 await signIn("morgan");
 await tab("approvals");
 await shot("04-approvals");
-await page.locator("article.card", { hasText: "Export report data" }).getByRole("button", { name: "Approve" }).click();
+await page.locator("article.card", { hasText: "Avery Clarke wants Reporting Portal: Export report data" }).getByRole("button", { name: "Approve" }).click();
 await page.waitForSelector("#flash:not([hidden])");
 
 // 6. The auditor starts an access review and sees reports and the audit trail
